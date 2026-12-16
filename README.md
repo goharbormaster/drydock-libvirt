@@ -1,5 +1,7 @@
 # libvirt/KVM Drydock
 
+<a href="#contributors"><img src="https://img.shields.io/badge/all_contributors-0-orange.svg?style=flat-square" alt="All Contributors"></a>
+
 Provisions Kubernetes nodes as **KVM guests** via the `virsh` CLI (libvirt) — no cgo/libvirt bindings, so the binary stays `CGO_ENABLED=0` pure Go like every other drydock. Works against a local hypervisor (`qemu:///system`) or a remote host over SSH (`qemu+ssh://user@host/system`); authentication is virsh/ssh's (agent, key files) — HarborMaster stores no hypervisor credentials of its own.
 
 The deploy form's **template** is the name of a base volume in the configured storage pool (a prepared qcow2 with systemd + SSH + containerd, e.g. built once with `virt-clone`/golden-image tooling). Each node gets a cloned volume `<node>.qcow2`; further disks are fresh volumes in the same pool attached as virtio disks.
@@ -60,3 +62,16 @@ Per-node fields: `network` (per-node network override) and `volume` (explicit vo
 ## Build & install
 
 Built by `cmd/tools/buildplugins` into `plugins/drydocks/<os>/<arch>/libvirt.hdp` (+ this README as `libvirt.md`) like every plugin, or upload the binary in the Drydocks view / `harbormaster drydock install`. The `virsh` binary must be reachable from the plugin process (PATH or `virshPath`).
+
+
+## Contributors
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
